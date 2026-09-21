@@ -1,0 +1,13 @@
+{
+  "name": "get-pizza4ps-feedback-link",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A static feedback link finder for Pizza 4P's delivery orders.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

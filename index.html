@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Find the feedback link for your Pizza 4P's delivery order. Enter an order ID or paste your tracking link.">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.pizza4ps.com; base-uri 'none'; form-action 'none'">
+    <meta name="theme-color" content="#18352f">
+    <title>Feedback Link Finder · Pizza 4P's</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318352f'/%3E%3Cpath d='M10 9h12v9h-7l-5 5V9Z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <span class="wordmark">Feedback<span class="wordmark-accent"> / </span>Finder</span>
+        <span class="header-note">FOR PIZZA 4P'S ORDERS</span>
+      </header>
+      <main>
+        <div class="intro">
+          <p class="eyebrow">FROM ORDER TO FEEDBACK</p>
+          <h1>Your feedback link,<br>one step away.</h1>
+          <p>Enter your order ID or paste the tracking link from your delivery message.</p>
+        </div>
+        <section class="finder" aria-label="Find a feedback link">
+          <form id="lookup-form" novalidate>
+            <label for="order-input">Order ID or tracking link</label>
+            <div class="input-wrap">
+              <input id="order-input" name="order" type="text" placeholder="Paste your order ID or tracking link" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2048" aria-describedby="input-hint status-message">
+              <button type="button" id="clear-button" class="clear-button" aria-label="Clear input" hidden>×</button>
+            </div>
+            <p id="input-hint" class="hint">The order ID is the 24-character code in your tracking link.</p>
+            <button id="find-button" class="button button-primary" type="submit">
+              <span id="find-label">Find feedback link</span>
+              <span id="find-icon" aria-hidden="true">↗</span>
+              <span id="spinner" class="spinner" aria-hidden="true" hidden></span>
+            </button>
+          </form>
+          <div class="result-area" id="result-area" aria-busy="false">
+            <div id="empty-state" class="empty-state">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 .5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
+              <p>Your feedback link will appear here.</p>
+            </div>
+            <p id="status-message" role="status" aria-live="polite" aria-atomic="true"></p>
+            <div id="success-result" hidden>
+              <p id="result-order" class="result-order"></p>
+              <label for="feedback-url" class="sr-only">Feedback URL</label>
+              <input id="feedback-url" class="feedback-url" type="text" readonly spellcheck="false">
+              <div class="result-actions">
+                <button id="copy-button" class="button button-secondary" type="button">Copy link</button>
+                <a id="open-link" class="open-link" target="_blank" rel="noopener noreferrer">Open feedback <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+              </div>
+              <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+        <p class="privacy-note">Your order ID goes directly to Pizza 4P's.<br>We don't save your orders or feedback links.</p>
+        <noscript><p class="noscript">Please enable JavaScript to look up your feedback link.</p></noscript>
+      </main>
+      <footer>Independent tool. Not affiliated with Pizza 4P's.</footer>
+    </div>
+  </body>
+</html>
