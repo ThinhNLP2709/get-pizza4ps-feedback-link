@@ -45,7 +45,8 @@ export function extractFeedbackLink(data) {
     throw new FeedbackError('The order does not contain a valid feedback link.', 'response');
   }
   if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password ||
-      !(url.hostname === 'pizza4ps.com' || url.hostname.endsWith('.pizza4ps.com'))) {
+      !(url.hostname === 'pizza4ps.com' || url.hostname.endsWith('.pizza4ps.com') ||
+        url.hostname === 'fb.pizza4ps.io')) {
     throw new FeedbackError('The order returned an unsupported feedback link.', 'response');
   }
   return value;

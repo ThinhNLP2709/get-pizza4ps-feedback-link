@@ -18,7 +18,7 @@ It extracts `feedback.comment`. On September 22, 2026, this endpoint returned `A
 
 The app sends each order ID directly to Pizza 4P's only after you submit the form. It does not save order IDs, responses, or feedback links in browser storage, a database, analytics, or application logs. The upstream API returns other order information; the app only displays the feedback link and discards the rest. The hosting and upstream providers may keep their own access logs. Use order IDs you are authorized to access.
 
-Feedback URLs are displayed exactly as returned, including `http://` when supplied by the upstream service. Only HTTP(S) links on `pizza4ps.com` or its subdomains are accepted.
+Feedback URLs are displayed exactly as returned, including `http://` when supplied by the upstream service. Only HTTP(S) links on `pizza4ps.com`, its subdomains, or the new feedback host `fb.pizza4ps.io` are accepted. The new host was observed in the official order API on October 28, 2026; existing `.com` links remain supported.
 
 ## Run locally
 

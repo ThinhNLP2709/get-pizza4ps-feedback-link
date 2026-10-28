@@ -43,6 +43,16 @@ test('rejects unsafe links and unexpected response shapes', () => {
   }
 });
 
+test('supports the new feedback host while rejecting lookalikes and unrelated .io hosts', () => {
+  const newLink = 'https://fb.pizza4ps.io/feedback-delivery/00000000-0000-4000-8000-000000000000';
+  assert.equal(extractFeedbackLink(order({ comment: newLink })), newLink);
+  for (const comment of ['https://fb.pizza4ps.io.evil.test/x', 'https://evilfb.pizza4ps.io/x',
+    'https://other.pizza4ps.io/x', 'https://fb.pizza4ps.io@evil.test/x',
+    'https://user:password@fb.pizza4ps.io/x', 'ftp://fb.pizza4ps.io/x']) {
+    assert.throws(() => extractFeedbackLink(order({ comment })), (error) => error.code === 'response');
+  }
+});
+
 test('calls the exact API without cookies, referrer, caching or a proxy', async () => {
   const signal = new AbortController().signal;
   const result = await fetchFeedback(id, { signal, fetchImpl: async (url, options) => {
