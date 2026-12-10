@@ -51,7 +51,7 @@ async function lookup(value) {
     resultArea.dataset.state = link ? 'success' : 'empty';
     $('status-message').textContent = link
       ? 'Your feedback link is ready.'
-      : 'No feedback link is available for this order yet. Please try again after your order has been completed.';
+      : 'Pizza 4P\'s returned this order without a feedback link. If your order is complete, check your delivery messages or contact Pizza 4P\'s for the link.';
     if (link) {
       $('result-order').textContent = `ORDER ${orderId}`;
       $('feedback-url').value = link;

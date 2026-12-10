@@ -50,7 +50,7 @@ GitHub's instructions: [Using custom workflows with GitHub Pages](https://docs.g
 
 ## Service limitations
 
-- Some orders have no feedback link yet. The app reports this separately from lookup failures.
+- The API may omit the feedback link even for delivered orders. The app reports that no link was returned, separately from lookup failures, without assuming the order is incomplete. Check your delivery messages or contact Pizza 4P's if a completed order has no link; the app cannot reconstruct a missing feedback URL from the order ID.
 - Requests time out after 15 seconds. Editing the input cancels the previous lookup so an old response cannot overwrite a new result.
 - Invalid IDs, missing orders, blocked requests, rate limits, network errors, and invalid responses have separate messages. Copying has a manual fallback when clipboard access is unavailable.
 - Pizza 4P's controls this endpoint. If its URL, response format, authentication, or CORS policy changes, this integration may need an update. A static GitHub Pages website cannot override upstream CORS restrictions; a small backend under your control would then be needed. Public CORS proxies are intentionally not used.
