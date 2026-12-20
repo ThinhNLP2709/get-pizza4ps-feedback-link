@@ -2,6 +2,14 @@
 
 A small, dependency-free website that finds the feedback link for a delivery order.
 
+## Chrome extension for BO staff
+
+The [Feedback Finder side panel](extension/README.md) searches CSA Order History in a signed-in BO tab. It offers Copy and Open only when the matching Order Detail dialog displays a supported survey link. **An order can have a link in BO's internal records without showing one in the dialog.** In that case the extension reports “Order found · No link shown”.
+
+Load the [extension directory](extension/) directly in Chrome. It runs independently of the public site. The GitHub Pages build excludes the extension.
+
+## Public website
+
 **Website:** https://thinhnlp2709.github.io/get-pizza4ps-feedback-link/
 
 Paste a 24-character order ID or the full Pizza 4P's tracking link, select **Find feedback link**, then copy or open the result. The interface is in English and works on mobile and desktop.

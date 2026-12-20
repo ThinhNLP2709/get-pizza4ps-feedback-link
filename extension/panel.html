@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Feedback Finder · BO</title>
+  <link rel="stylesheet" href="panel.css">
+  <script defer src="rules.js"></script>
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <header>
+    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none">
+      <rect width="32" height="32" rx="9" fill="#1c463a"/>
+      <path d="M8 10h16v10h-9l-5 4v-4H8zM12 14h8M12 17h5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <strong>Feedback Finder</strong>
+    <span id="connection" role="status">Checking</span>
+  </header>
+  <main>
+    <p class="eyebrow">CSA / ORDER HISTORY</p>
+    <h1>Find a feedback link</h1>
+    <p class="lead">Look up one order in the active Back Office tab.</p>
+
+    <section id="access" hidden>
+      <h2>Connect to Back Office</h2>
+      <p>Sign in and choose <b>Delivery System</b>. On the CSA page, select <b>Check again</b>. If you just installed the extension, reload BO first.</p>
+      <div class="actions">
+        <a href="https://bo.pizza4ps.com/mms/choose-system" target="_blank" rel="noopener noreferrer">Open BO ↗</a>
+        <button type="button" id="retry">Check again</button>
+      </div>
+    </section>
+
+    <form id="lookup" novalidate>
+      <label for="order">Order ID or tracking link</label>
+      <div class="field">
+        <input id="order" placeholder="Paste an ID or tracking link" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2048" aria-describedby="help status">
+        <button id="clear" type="button" aria-label="Clear order" hidden>×</button>
+      </div>
+      <p id="help">Use the 24-character ID from the tracking link.</p>
+      <button id="find" type="submit" disabled>Find feedback link <span aria-hidden="true">↗</span></button>
+    </form>
+    <section id="result" hidden>
+      <h2 id="status" role="status" aria-live="polite"></h2>
+      <p id="detail"></p>
+      <div id="success" hidden>
+        <input id="link" type="text" readonly spellcheck="false" aria-label="Feedback URL">
+        <div class="actions">
+          <button type="button" id="copy">Copy link</button>
+          <a id="open" target="_blank" rel="noopener noreferrer">Open link ↗</a>
+        </div>
+        <p id="copy-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <svg width="15" height="16" viewBox="0 0 16 17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v2" stroke-linecap="round"/></svg>
+    <span>Reads links shown in Order Detail. No saved history or automatic messages.</span>
+  </footer>
+</body>
+</html>
